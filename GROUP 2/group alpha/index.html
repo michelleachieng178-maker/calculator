@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Player</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1 class="title">Music Player</h1>
+      <p class="subtitle">Play/pause, seek, volume, and switch tracks.</p>
+    </header>
+
+    <section class="player" aria-label="Music player">
+      <div class="now-playing">
+        <div class="now-playing__meta">
+          <div class="track-badge" id="trackBadge">Track</div>
+          <div class="track-title" id="trackTitle">—</div>
+          <div class="track-artist" id="trackArtist">—</div>
+        </div>
+        <div class="now-playing__controls">
+          <button class="icon-btn" id="prevBtn" title="Previous">⏮️</button>
+          <button class="play-btn" id="playBtn" title="Play / Pause">▶️</button>
+          <button class="icon-btn" id="nextBtn" title="Next">⏭️</button>
+        </div>
+      </div>
+
+      <div class="seekbar">
+        <div class="seekbar__time">
+          <span id="currentTime">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+
+        <input
+          id="seek"
+          type="range"
+          min="0"
+          max="1000"
+          value="0"
+          step="1"
+          aria-label="Seek"
+        />
+
+        <div class="seekbar__row">
+          <label class="volume">
+            <span class="volume__label">Volume</span>
+            <input id="volume" type="range" min="0" max="100" value="80" step="1" />
+          </label>
+
+          <button class="chip-btn" id="muteBtn" title="Mute / Unmute">🔊 Mute</button>
+        </div>
+      </div>
+
+      <div class="playlist" aria-label="Playlist">
+        <div class="playlist__header">
+          <h2 class="playlist__title">Playlist</h2>
+          <div class="playlist__count" id="playlistCount">0 tracks</div>
+        </div>
+
+        <ul class="tracklist" id="trackList"></ul>
+      </div>
+
+      <div class="hint" role="note">
+        Tip: Replace the demo URLs in <code>player.js</code> with your own audio files.
+      </div>
+    </section>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="player.js"></script>
+</body>
+</html>
+

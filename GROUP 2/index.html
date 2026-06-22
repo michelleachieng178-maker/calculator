@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Calculator</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app" aria-label="Simple calculator">
+    <section class="calculator" role="application">
+      <div class="display" aria-live="polite">
+        <div id="error" class="error" hidden></div>
+        <input
+          id="display"
+          class="display__input"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          spellcheck="false"
+          value="0"
+          aria-label="Calculator display"
+        />
+      </div>
+
+      <div class="keys" aria-label="Calculator keys">
+        <button class="key key--util" data-action="clear">C</button>
+        <button class="key key--util" data-action="del">DEL</button>
+        <button class="key key--op" data-op="/">÷</button>
+        <button class="key key--op" data-op="*">×</button>
+
+        <button class="key" data-digit="7">7</button>
+        <button class="key" data-digit="8">8</button>
+        <button class="key" data-digit="9">9</button>
+        <button class="key key--op" data-op="-">−</button>
+
+        <button class="key" data-digit="4">4</button>
+        <button class="key" data-digit="5">5</button>
+        <button class="key" data-digit="6">6</button>
+        <button class="key key--op" data-op="+">+</button>
+
+        <button class="key" data-digit="1">1</button>
+        <button class="key" data-digit="2">2</button>
+        <button class="key" data-digit="3">3</button>
+        <button class="key key--op key--equals" data-action="equals" aria-label="Equals">=</button>
+
+        <button class="key key--zero" data-digit="0" style="grid-column: span 2;">0</button>
+        <button class="key" data-digit=".">.</button>
+      </div>
+    </section>
+
+    <p class="hint">
+      Keyboard: 0-9, + - * /, Enter (=), Escape (C), Backspace (DEL)
+    </p>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
+
